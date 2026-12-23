@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private Keys and Hosting Cache
+.env
+.env.*
+.firebase/
+.vercel/

@@ -1,111 +1,148 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #0F1115;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #FFFFFF;
+    color: #0F1115;
+    overflow-x: hidden;
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  h1, h2, h3, .font-editorial {
+    font-family: "Instrument Serif", Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-data {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Right-to-Left (RTL) support for Urdu and Arabic */
+  html[dir="rtl"] body {
+    direction: rtl;
+    text-align: right;
+  }
+
+  html[dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  html[dir="rtl"] .font-data {
+    direction: ltr;
+    unicode-bidi: embed;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+@layer utilities {
+  /* Thin editorial hairline borders matching the reference layout */
+  .hairline-border {
+    border: 1px solid #E5E7EB;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  .hairline-t {
+    border-top: 1px solid #E5E7EB;
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid #E5E7EB;
+  }
+
+  .hairline-l {
+    border-left: 1px solid #E5E7EB;
+  }
+
+  .hairline-r {
+    border-right: 1px solid #E5E7EB;
+  }
+
+  /* Halftone dot patterns for light, blue, and dark sections */
+  .halftone-dots-light {
+    background-image: radial-gradient(#0F1115 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+
+  .halftone-dots-blue {
+    background-image: radial-gradient(#0B3B8C 1.25px, transparent 1.25px);
+    background-size: 9px 9px;
+  }
+
+  .halftone-dots-white {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.25px, transparent 1.25px);
+    background-size: 9px 9px;
+  }
+
+  /* Subtle corner bracket markers for editorial cards */
+  .editorial-card {
+    position: relative;
+    border: 1px solid #E5E7EB;
+    background-color: #F8F9FA;
   }
 }
 
-body {
-  margin: 0;
+/* Clean minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+::-webkit-scrollbar-track {
+  background: #F8F9FA;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+::-webkit-scrollbar-thumb:hover {
+  background: #6B7280;
+}
+
+/* Print-friendly bill and invoice layout */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-}
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+  .no-print,
+  nav,
+  footer,
+  button {
+    display: none !important;
+  }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  .print-only {
+    display: block !important;
+  }
+
+  .print-invoice-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
 }
