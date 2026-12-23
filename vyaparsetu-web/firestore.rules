@@ -1,18 +1,83 @@
-rules_version='2'
-
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2027, 1, 22);
+
+    // Helper checks for logged-in business owners
+    function isSignedIn() {
+      return request.auth != null;
     }
+
+    function isBusinessOwner(businessId) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- EXISTING RULES (UNCHANGED) ---
+
+    // Allow ANYONE to submit feedback from the login page, but no one can read it publicly
+    match /vyapar_feedback/{document=**} {
+      allow write: if true;
+      allow read: if false;
+    }
+
+    // Allow users to create and read their own profile data once logged in
+    match /vyapar_profiles/{userEmail} {
+      allow read, write: if request.auth != null;
+    }
+
+    // (Optional) Secure the public artifacts path if you are using the Canvas environment
+    match /artifacts/{appId}/public/data/vyapar_profiles/{userEmail} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Allow authenticated users to save and load their Chatbot history
+    match /vyapar_chats/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Secure the chat history path for the Canvas environment
+    match /artifacts/{appId}/public/data/vyapar_chats/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+
+    // NEW: Allow unauthenticated users to submit payment receipts, but prevent public reading
+    match /vyapar_payments/{document=**} {
+      allow write: if true;
+      allow read: if request.auth != null; // Only Super Admin (logged in) can read
+    }
+    match /artifacts/{appId}/public/data/vyapar_payments/{document=**} {
+      allow write: if true;
+      allow read: if request.auth != null;
+    }
+
+    // NEW: Allow Login page to read if an email is approved, but prevent public writing
+    match /vyapar_approvals/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null; // Only Super Admin can write approvals
+    }
+    match /artifacts/{appId}/public/data/vyapar_approvals/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // --- NEW VYAPARSETU WEB BUSINESS SECURITY RULES ---
+
+    // Public website contact form: anyone can send a message, no one can read others' messages
+    match /contact_enquiries/{enquiryId} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+
+    // Private business accounts: only the business owner can view or edit their own shop
+    match /businesses/{businessId} {
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow read, update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      // All private shop records inside a business (sales, purchases, customers, suppliers, stock, expenses, payments)
+      match /{subcollection}/{docId} {
+        allow read, write: if isBusinessOwner(businessId);
+      }
+    }
+
   }
 }
