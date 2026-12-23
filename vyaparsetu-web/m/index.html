@@ -21,6 +21,7 @@
       body {
         font-family: "Inter", system-ui, sans-serif;
         min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -35,6 +36,7 @@
         position: relative;
         z-index: 2;
         min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -132,7 +134,7 @@
 
       .hero-left h1 {
         font-family: "Instrument Serif", Georgia, serif;
-        font-size: clamp(44px, 6.2vw, 76px);
+        font-size: clamp(38px, 6.2vw, 76px);
         line-height: 1.05;
         font-weight: 400;
         letter-spacing: -0.02em;
@@ -166,7 +168,7 @@
 
       .hero-tagline {
         font-family: "Instrument Serif", Georgia, serif;
-        font-size: 28px;
+        font-size: clamp(24px, 3.2vw, 28px);
         line-height: 1.2;
         color: #FFFFFF;
       }
@@ -194,17 +196,19 @@
       .dev-logos {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        flex-wrap: wrap;
+        gap: 16px;
       }
 
       .dev-logo-img {
-        height: 24px;
+        height: 28px;
         width: auto;
         object-fit: contain;
-        background: rgba(255, 255, 255, 0.92);
-        padding: 3px 8px;
-        border-radius: 4px;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
         display: block;
+        filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(6, 17, 40, 0.3));
       }
 
       .dev-logo-fallback {
@@ -212,8 +216,9 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 12px;
         font-weight: 600;
-        color: #0F1115;
-        background: #FFFFFF;
+        color: #FFFFFF;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.35);
         padding: 4px 10px;
         border-radius: 4px;
       }
@@ -244,6 +249,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        max-width: calc(100vw - 24px);
         box-shadow: 0 12px 32px rgba(6, 17, 40, 0.35);
       }
 
@@ -290,6 +296,7 @@
         font-size: 13px;
         cursor: pointer;
         outline: none;
+        max-width: 100%;
       }
 
       .lang-select:hover {
@@ -298,23 +305,78 @@
 
       @media (max-width: 768px) {
         .page-shell {
-          padding: 18px 20px 105px 20px;
+          padding: 16px 18px 96px 18px;
+        }
+        .top-bar {
+          gap: 10px;
+          padding-bottom: 12px;
+        }
+        .top-right {
+          gap: 12px;
+          width: 100%;
+          justify-content: space-between;
         }
         .hero-grid {
           grid-template-columns: 1fr;
-          gap: 28px;
-          margin: 32px auto;
+          gap: 24px;
+          margin: 28px auto;
         }
-        .hero-right {
+        .hero-right,
+        html[dir="rtl"] .hero-right {
           border-left: none;
           border-right: none;
           border-top: 1px solid rgba(255, 255, 255, 0.22);
           padding-left: 0;
           padding-right: 0;
-          padding-top: 20px;
+          padding-top: 18px;
+        }
+        .footer-bar {
+          padding-top: 14px;
+        }
+        .dev-block {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .dev-logo-img {
+          height: 24px;
+        }
+        .halftone-wave {
+          width: 100vw;
+          opacity: 0.45;
+        }
+        .floating-pill {
+          bottom: 16px;
+          gap: 8px;
+          padding: 5px 8px 5px 6px;
         }
         .pill-label {
           display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .page-shell {
+          padding: 14px 16px 92px 16px;
+        }
+        .brand-logo {
+          height: 24px;
+        }
+        .brand-name {
+          font-size: 14px;
+        }
+        .clock {
+          font-size: 12px;
+        }
+        .hero-left h1 {
+          font-size: 36px;
+        }
+        .hero-tagline {
+          font-size: 22px;
+        }
+        .lang-select {
+          font-size: 12px;
+          padding: 6px 12px;
         }
       }
     </style>
